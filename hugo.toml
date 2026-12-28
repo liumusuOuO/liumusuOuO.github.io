@@ -1,7 +1,10 @@
 baseURL = "https://liumusuOuO.github.io/"
+languageCode = "zh-cn"
 locale = "zh-cn"
 defaultContentLanguage = "zh"
 hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
 title = "Dr.liumusu 的笔记"
 theme = "PaperMod"
 
@@ -11,6 +14,8 @@ theme = "PaperMod"
 [params]
   description = "CTF 与网络安全的学习记录"
   author = "liumusu"
+  mainSections = ["posts"]
+  defaultTheme = "auto"
   DateFormat = "2006-01-02"
   ShowReadingTime = true
   ShowShareButtons = false
@@ -18,17 +23,22 @@ theme = "PaperMod"
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowWordCount = true
+  ShowLastMod = true
   ShowRssButtonInSectionTermList = true
   ShowToc = true
   TocOpen = false
 
   [params.homeInfoParams]
-    Title = "你好，我是 liumusu"
-    Content = "记录 CTF 与网络安全的学习过程。从 Misc 隐写开始，现在在啃逆向。"
+    Title = "你好 我是 liumusu"
+    Content = "计科师范大一。打 ctf 主攻 misc 和取证。这里放愿意分享的东西。"
 
   [[params.socialIcons]]
     name = "github"
-    url = "https://github.com/"
+    url = "https://github.com/liumusuOuO"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "index.xml"
 
 [menu]
   [[menu.main]]
@@ -46,6 +56,16 @@ theme = "PaperMod"
     name = "归档"
     url = "/archives/"
     weight = 30
+  [[menu.main]]
+    identifier = "search"
+    name = "搜索"
+    url = "/search/"
+    weight = 40
+  [[menu.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 50
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -53,6 +73,7 @@ theme = "PaperMod"
 [markup]
   [markup.highlight]
     noClasses = false
+    style = "dracula"
     lineNos = false
     codeFences = true
     guessSyntax = true
