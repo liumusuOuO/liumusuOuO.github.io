@@ -1,0 +1,393 @@
+/* 站点视觉扩展 · Dr.liumusu 的笔记
+   壁纸式整页背景 + 玻璃拟态模块 + 回声落款。覆盖 PaperMod 默认样式。 */
+
+:root {
+  --theme: #fdf9fb;
+  --primary: #1d141b;
+  --secondary: #4a3944;
+  --content: #241921;
+  --border: rgba(154, 79, 114, 0.24);
+  --accent: #9a4f72;
+  --accent-line: rgba(154, 79, 114, 0.40);
+  --bg-filter: brightness(1.08) saturate(1.04);
+  --bg-glow: 0.16;
+  --glass-bg: rgba(255, 252, 254, 0.06);
+  --glass-sheen: linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 28%, rgba(255, 255, 255, 0.01) 52%, rgba(255, 255, 255, 0.09) 100%);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78), inset 0 -1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.20);
+  --glass-shadow: 0 8px 26px rgba(80, 40, 65, 0.10);
+  --glass-blur: blur(8px) saturate(1.20);
+  --text-shadow: 0 0 4px rgba(255, 255, 255, 0.75);
+  --sig-filter: none;
+  --sig-opacity: 0.85;
+}
+
+:root[data-theme="dark"] {
+  --theme: #1d1820;
+  --primary: #f6edf2;
+  --secondary: #cfc0c9;
+  --content: #f0e3eb;
+  --border: rgba(240, 210, 225, 0.24);
+  --accent: #f0b6d0;
+  --accent-line: rgba(240, 182, 208, 0.42);
+  --bg-filter: brightness(0.70) saturate(0.95);
+  --bg-glow: 0.05;
+  --glass-bg: rgba(28, 22, 30, 0.07);
+  --glass-sheen: linear-gradient(140deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 30%, rgba(255, 255, 255, 0.005) 55%, rgba(255, 255, 255, 0.03) 100%);
+  --glass-border: rgba(255, 255, 255, 0.17);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
+  --glass-blur: blur(8px) saturate(1.10);
+  --text-shadow: 0 1px 6px rgba(10, 6, 12, 0.75);
+  --sig-filter: brightness(0) invert(86%) sepia(18%) saturate(600%) hue-rotate(290deg);
+  --sig-opacity: 0.78;
+}
+
+/* 整页壁纸：清晰铺满，不渐隐 */
+html {
+  background: var(--theme);
+}
+
+body {
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 250, 252, var(--bg-glow)), rgba(255, 250, 252, var(--bg-glow))),
+    url('/images/bg-sakura.webp') center 24% / cover no-repeat;
+  filter: var(--bg-filter);
+}
+
+/* 内容层抬到壁纸之上 */
+.header,
+.main,
+.footer,
+.echo-signature {
+  position: relative;
+  z-index: 1;
+}
+
+.top-link {
+  z-index: 2;
+}
+
+/* 玻璃拟态基底 */
+.header,
+.footer,
+.main .first-entry.home-info,
+.main .post-entry,
+.main .post-single {
+  background: var(--glass-sheen), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.header,
+.main,
+.footer {
+  text-shadow: var(--text-shadow);
+}
+
+.header {
+  border-bottom: 1px solid var(--glass-border);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.menu a span {
+  transition: color 0.2s ease;
+}
+
+.menu a:hover span,
+.menu a.active span {
+  color: var(--accent);
+}
+
+/* 首页 hero */
+.main .first-entry.home-info {
+  position: relative;
+  overflow: visible;
+  min-height: 320px;
+  padding: 36px 36px 30px;
+  margin-top: var(--gap);
+  margin-bottom: calc(var(--gap) * 1.5);
+  border-radius: 16px;
+}
+
+.home-info .entry-header h1 {
+  font-size: 36px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.home-info .entry-content p:first-child {
+  font-size: 17px;
+  color: var(--content);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.home-info .social-icons a {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.home-info .social-icons a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* 回声的角落：Live2D 预留位 + 一句轻声的话 */
+.main .first-entry.home-info .echo-corner {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.theresa-slot {
+  width: 100%;
+}
+
+.theresa-slot:empty {
+  display: none;
+}
+
+.theresa-slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.echo-whisper {
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+  opacity: 0.88;
+}
+
+/* 文章卡片：hover 时玻璃提亮、左侧亮起强调线 */
+.entry-header h2 {
+  transition: color 0.2s ease;
+}
+
+.main .post-entry {
+  overflow: hidden;
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.main .post-entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.28s ease;
+}
+
+.main .post-entry:hover,
+.main .post-entry:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent-line);
+  box-shadow: var(--glass-highlight), 0 14px 40px rgba(80, 40, 65, 0.18);
+}
+
+.main .post-entry:hover::before,
+.main .post-entry:focus-within::before {
+  transform: scaleY(1);
+}
+
+.main .post-entry:hover .entry-header h2 {
+  color: var(--accent);
+}
+
+/* 文章正文玻璃承托 */
+.main .post-single {
+  padding: 32px 36px 24px;
+  border-radius: 16px;
+}
+
+/* 签名落款 */
+.echo-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 36px 0 12px;
+}
+
+.echo-signature img {
+  width: 150px;
+  height: auto;
+  opacity: var(--sig-opacity);
+  filter: var(--sig-filter);
+}
+
+.echo-signature span {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--secondary);
+  opacity: 0.9;
+}
+
+.post-signature {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 0 4px;
+}
+
+.post-signature img {
+  width: 104px;
+  height: auto;
+  opacity: var(--sig-opacity);
+  filter: var(--sig-filter);
+}
+
+/* 轻微入场 */
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-info,
+.post-entry {
+  animation: soft-rise 0.55s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-info,
+  .post-entry {
+    animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .main .first-entry.home-info {
+    padding: 26px 20px 22px;
+    min-height: 260px;
+  }
+
+  .home-info .entry-header h1 {
+    font-size: 27px;
+  }
+
+  .home-info .entry-content p:first-child {
+    font-size: 15px;
+  }
+
+  .main .first-entry.home-info .echo-corner {
+    right: 18px;
+    bottom: 18px;
+    width: 96px;
+  }
+
+  .main .post-single {
+    padding: 22px 18px 16px;
+  }
+}
+
+/* 左下角：官方 Spine 动态立绘（特蕾西娅 · 追悼）
+   层级：壁纸(z0) → 立绘画布(z0，DOM 在后盖过壁纸) → 文章/页脚(z1) → 出处条(z2)。
+   挂件由 baseof 直接放进 body（不放在页脚里：页脚 z-index:1 会自成层叠上下文）。
+   画布与出处条各自 fixed，容器仅作静态包裹，不设 opacity / z-index，避免生成层叠上下文。 */
+.theresa-spine canvas {
+  position: fixed;
+  left: 10px;
+  bottom: 54px;
+  z-index: 0;
+  display: block;
+  width: min(clamp(300px, 36vw, 600px), calc(78vh * 0.832));
+  height: auto;
+  aspect-ratio: 1631 / 1960;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.theresa-spine.is-ready canvas {
+  opacity: 1;
+}
+
+.theresa-spine-credit {
+  position: fixed;
+  left: 12px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--secondary);
+  text-align: left;
+  text-shadow: var(--text-shadow);
+  pointer-events: auto;
+  background: rgba(255, 252, 254, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.9s ease 0.3s;
+}
+
+.theresa-spine.is-ready .theresa-spine-credit {
+  opacity: 1;
+}
+
+.theresa-spine-credit span {
+  display: block;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .theresa-spine-credit {
+  background: rgba(28, 22, 30, 0.5);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.theresa-spine-credit a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theresa-spine-credit a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .theresa-spine-credit {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .theresa-spine {
+    display: none;
+  }
+}
